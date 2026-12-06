@@ -41,6 +41,7 @@
       <rect x="-8" y="-49" width="16" height="20" rx="4" transform="rotate(320)"/>
     </g>
     <circle r="13" fill="#0c0f2a"/>
+    <circle r="50" fill="none"/><!-- symmetric bbox so CSS rotation stays centred -->
   </symbol>
 </svg>
 
@@ -62,8 +63,18 @@
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <svg class="cog" style="width:340px;height:340px;right:-90px;top:-40px" aria-hidden="true"><use href="#cog"/></svg>
-  <svg class="cog b" style="width:200px;height:200px;left:-70px;bottom:10px" aria-hidden="true"><use href="#cog"/></svg>
+  <!-- meshed chain: same tooth count, every gear pre-rotated 10deg so tooth meets gap, alternate directions -->
+  <svg class="mesh" style="width:620px;right:-190px;top:-60px" viewBox="-70 -120 320 240" aria-hidden="true">
+    <g transform="rotate(-28 84 0)">
+      <g><g class="g" style="color:var(--gold-2)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+      <g transform="translate(84 0)"><g class="g r" style="color:var(--violet)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+      <g transform="translate(168 0)"><g class="g" style="color:var(--cyan)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+    </g>
+  </svg>
+  <svg class="mesh" style="width:300px;left:-120px;bottom:-20px" viewBox="-60 -60 204 120" aria-hidden="true">
+    <g><g class="g r" style="color:var(--pink)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+    <g transform="translate(84 0)"><g class="g" style="color:var(--blue)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+  </svg>
   <div class="wrap">
     <div>
       <img class="logo en" src="assets/img/logo-en.webp" alt="Gear Escape – Mechanical Puzzle" width="720" height="604">
@@ -93,8 +104,8 @@
     </div>
     <div class="stage">
       <div class="phone">
-        <img class="en" src="assets/img/shots/en-2.webp" alt="Gear Escape level with meshed gears and a crank" width="540" height="1173" fetchpriority="high">
-        <img class="tr" src="assets/img/shots/tr-2.webp" alt="Birbirine kenetli dişliler ve kranklı bir Gear Escape bölümü" width="540" height="1173">
+        <video class="loop en" muted loop playsinline preload="none" poster="assets/video/poster-en.webp" width="360" height="780" aria-label="Gear Escape gameplay playing on a phone"><source src="assets/video/hero-en.mp4" type="video/mp4"></video>
+        <video class="loop tr" muted loop playsinline preload="none" poster="assets/video/poster-tr.webp" width="360" height="780" aria-label="Telefonda oynanan Gear Escape"><source src="assets/video/hero-tr.mp4" type="video/mp4"></video>
       </div>
       <img class="appicon" src="assets/img/icon-512.webp" alt="" width="512" height="512">
     </div>
@@ -103,8 +114,8 @@
 
 <div class="wrap">
   <ul class="facts">
-    <li><b>2000</b><span class="en">levels</span><span class="tr">bölüm</span></li>
-    <li><b>100%</b><span class="en">solvable, solver-checked</span><span class="tr">çözülebilir, çözücüyle denendi</span></li>
+    <li><b data-count="2000">2000</b><span class="en">levels</span><span class="tr">bölüm</span></li>
+    <li><b data-count="100" data-suffix="%">100%</b><span class="en">solvable, solver-checked</span><span class="tr">çözülebilir, çözücüyle denendi</span></li>
     <li><b>0</b><span class="en">timers, play at your pace</span><span class="tr">süre sınırı, kendi hızında</span></li>
     <li><b>6</b><span class="en">languages, works offline</span><span class="tr">dil, çevrimdışı çalışır</span></li>
   </ul>
@@ -115,6 +126,16 @@
     <span class="eyebrow"><span class="en">How to play</span><span class="tr">Nasıl oynanır</span></span>
     <h2 id="how-title" class="title"><span class="en">Three moves to master</span><span class="tr">Üç hamlede ustalaş</span></h2>
     <p class="lead"><span class="en">Every gear has a notch and an arrow. Line them up, pull the gear out, and clear the way to the core.</span><span class="tr">Her dişlinin bir çentiği ve bir oku var. İkisini hizala, dişliyi çek ve çekirdeğe giden yolu aç.</span></p>
+    <div class="replay">
+      <div class="board">
+        <video class="loop" muted loop playsinline preload="none" poster="assets/video/replay-poster.webp" width="480" height="542" aria-label="Replay of a level being solved / Çözülen bir bölümün tekrarı"><source src="assets/video/replay.mp4" type="video/mp4"></video>
+        <span class="tag"><i></i>REPLAY</span>
+      </div>
+      <div>
+        <h3 class="title" style="font-size:clamp(1.5rem,3.6vw,2rem)"><span class="en">Watch a level unfold</span><span class="tr">Bir bölümü izle</span></h3>
+        <p class="lead"><span class="en">Real gameplay from the tutorial: turn the crank, wait for the notch, lift. Each gear you remove changes how the rest of the machine moves.</span><span class="tr">Öğreticiden gerçek oynanış: krankı çevir, çentiği bekle, çıkar. Çıkardığın her dişli makinenin geri kalanının nasıl döndüğünü değiştirir.</span></p>
+      </div>
+    </div>
     <div class="steps">
       <article class="step panel">
         <img src="assets/img/step-5.webp" alt="A finger turns the yellow crank gear and the whole train rotates" data-alt-tr="Parmak sarı krank dişlisini çeviriyor, tüm dizi dönüyor" width="480" height="606" loading="lazy">
@@ -173,10 +194,10 @@
         <h3><span class="en">Streak multiplier</span><span class="tr">Seri çarpanı</span></h3>
         <p><span class="en">Win levels in a row and your rewards multiply. Keep the streak alive, or protect it with a Streak Shield.</span><span class="tr">Bölümleri üst üste kazan, ödüllerin katlansın. Seriyi koru ya da Seri Kalkanı ile güvenceye al.</span></p>
         <ol class="ladder" aria-label="Streak steps">
-          <li><b>x2</b><span class="en">5 wins</span><span class="tr">5 galibiyet</span></li>
-          <li><b>x3</b><span class="en">15 wins</span><span class="tr">15 galibiyet</span></li>
-          <li><b>x4</b><span class="en">30 wins</span><span class="tr">30 galibiyet</span></li>
-          <li><b>x5</b><span class="en">50 wins</span><span class="tr">50 galibiyet</span></li>
+          <li style="--i:0"><b>x2</b><span class="en">5 wins</span><span class="tr">5 galibiyet</span></li>
+          <li style="--i:1"><b>x3</b><span class="en">15 wins</span><span class="tr">15 galibiyet</span></li>
+          <li style="--i:2"><b>x4</b><span class="en">30 wins</span><span class="tr">30 galibiyet</span></li>
+          <li style="--i:3"><b>x5</b><span class="en">50 wins</span><span class="tr">50 galibiyet</span></li>
         </ol>
       </article>
 
@@ -245,7 +266,13 @@
   </div>
 </section>
 
-<section id="support" aria-labelledby="support-title">
+<section id="support" aria-labelledby="support-title" style="position:relative;overflow:hidden">
+  <svg class="mesh" style="width:280px;right:-90px;top:10px" viewBox="-60 -60 204 120" aria-hidden="true">
+    <g transform="rotate(35 42 0)">
+      <g><g class="g" style="color:var(--gold-2)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+      <g transform="translate(84 0)"><g class="g r" style="color:var(--green)"><use href="#cog" x="-50" y="-50" width="100" height="100" transform="rotate(10)"/></g></g>
+    </g>
+  </svg>
   <div class="wrap">
     <div class="center">
       <span class="eyebrow"><span class="en">Support</span><span class="tr">Destek</span></span>
