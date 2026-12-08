@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://bugraskl.github.io/sitemap.xml
+Sitemap: https://bugraskl.github.io/wildy-pack/sitemap.xml
