@@ -1,10 +1,4 @@
-# Gear Escape website
+# bugraskl.github.io
 
-Static site for the mobile game **Gear Escape: Machine Puzzle**, served by GitHub Pages at https://bugraskl.github.io/.
-
-- `index.html` landing page (EN/TR, language from `?lang=`, saved choice or browser language; English without JS)
-- `support.html`, `privacy.html`, `terms.html`, `delete-data.html` store-listing pages
-- `app-ads.txt` must stay at the site root (AdMob reads `https://<host>/app-ads.txt`)
-- `.nojekyll` serves files as they are, no build step
-
-Images come from the game's store screenshots and in-game captures; fonts are Baloo 2 (SIL OFL, `assets/fonts/baloo2-OFL.txt`).
+Gear Escape moved to https://gearescape.bugra.work (repo bugraskl/gear-escape-site) and Wildy Pack to https://wildypack.bugra.work (repo bugraskl/wildy-pack).
+The pages here only forward old links; app-ads.txt stays for AdMob.
